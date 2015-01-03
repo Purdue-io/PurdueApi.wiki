@@ -5,7 +5,7 @@ Below you'll find a list of each entity, and what kind of data it contains.
 ## Course
 <table>
     <tr>
-        <th>Name</th>
+        <th>Property</th>
         <th>Type</th>
         <th>Description</th>
     </tr>
@@ -48,7 +48,7 @@ Below you'll find a list of each entity, and what kind of data it contains.
 
     <tr>
         <td>Classes</td>
-        <td>Array<Class></td>
+        <td>Array&lt;Class&gt;</td>
         <td>A list of Class entities.</td>
     </tr>
 </table>
@@ -56,7 +56,7 @@ Below you'll find a list of each entity, and what kind of data it contains.
 ## Class
 <table>
     <tr>
-        <th>Name</th>
+        <th>Property</th>
         <th>Type</th>
         <th>Description</th>
     </tr>
@@ -87,7 +87,101 @@ Below you'll find a list of each entity, and what kind of data it contains.
 
     <tr>
         <td>Sections</td>
-        <td>Array<Section></td>
+        <td>Array&lt;Section&gt;</td>
         <td>A list of Section entities.</td>
+    </tr>
+</table>
+
+## Section
+## Class
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>SectionId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific section.</td>
+    </tr>
+
+    <tr>
+        <td>CRN</td>
+        <td>String</td>
+        <td>The official number of a section that Purdue uses for reference, i.e. "13342".</td>
+    </tr>
+
+    <tr>
+        <td>Type</td>
+        <td>String</td>
+        <td>The type of the section, i.e. "Lecture".</td>
+    </tr>
+
+    <tr>
+        <td>RegistrationStatus</td>
+        <td>String</td>
+        <td>Status of the section's registration, i.e. "NotAvailable".</td>
+    </tr>
+
+    <tr>
+        <td>StartDate</td>
+        <td>DateTimeOffset</td>
+        <td>Starting date of the section, i.e. "2015-01-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>EndDate</td>
+        <td>DateTimeOffset</td>
+        <td>Ending date of the section, i.e. "2015-01-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>Capacity</td>
+        <td>Int32</td>
+        <td>Maximum number of students that can enroll in the section, i.e. 108.</td>
+    </tr>
+
+    <tr>
+        <td>Enrolled</td>
+        <td>Int32</td>
+        <td>Number of students currently enrolled in the section, i.e. 10.</td>
+    </tr>
+
+    <tr>
+        <td>RemainingSpace</td>
+        <td>Int32</td>
+        <td>Number of seats available in the section, i.e. 98.</td>
+    </tr>
+
+    <tr>
+        <td>WaitlistCapacity</td>
+        <td>Int32</td>
+        <td>Number of students allowed on the section's waitlist, i.e. 36.</td>
+    </tr>
+
+    <tr>
+        <td>WaitlistCount</td>
+        <td>Int32</td>
+        <td>Number of students currently on the section's waitlist, i.e. 0.</td>
+    </tr>
+
+    <tr>
+        <td>WaitlistSpace</td>
+        <td>Int32</td>
+        <td>Number of spaces available on the section's waitlist, i.e. 36.</td>
+    </tr>
+
+    <tr>
+        <td>Class</td>
+        <td>Class</td>
+        <td>Class entity that this section belongs to</td>
+    </tr>
+
+    <tr>
+        <td>Meetings</td>
+        <td>Array&lt;Meeting&gt;</td>
+        <td>List of meetings held in this section.</td>
     </tr>
 </table>
