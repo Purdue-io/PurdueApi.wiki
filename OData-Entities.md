@@ -93,7 +93,6 @@ Below you'll find a list of each entity, and what kind of data it contains.
 </table>
 
 ## Section
-## Class
 <table>
     <tr>
         <th>Property</th>
@@ -183,5 +182,74 @@ Below you'll find a list of each entity, and what kind of data it contains.
         <td>Meetings</td>
         <td>Array&lt;Meeting&gt;</td>
         <td>List of meetings held in this section.</td>
+    </tr>
+</table>
+
+## Meeting
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>MeetingId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific meeting.</td>
+    </tr>
+
+    <tr>
+        <td>Type</td>
+        <td>String</td>
+        <td>The type of the meeting, i.e. "Lecture".</td>
+    </tr>
+
+    <tr>
+        <td>StartDate</td>
+        <td>DateTimeOffset</td>
+        <td>Starting date of the meeting, i.e. "2015-01-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>EndDate</td>
+        <td>DateTimeOffset</td>
+        <td>Ending date of the meeting, i.e. "2015-01-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>DaysOfWeek</td>
+        <td>String</td>
+        <td>A comma delimited list of days the meeting takes place, i.e. "Monday, Wednesday, Friday".</td>
+    </tr>
+
+    <tr>
+        <td>StartTime</td>
+        <td>DateTimeOffset</td>
+        <td>Time at which the meeting takes place, i.e. "2014-10-27T08:30:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>Duration</td>
+        <td>TimeSpan</td>
+        <td>Length of time of the meeting, i.e. "PT50M".</td>
+    </tr>
+
+    <tr>
+        <td>Section</td>
+        <td>Section</td>
+        <td>Section entity that this meeting belongs to.</td>
+    </tr>
+
+    <tr>
+        <td>Instructors</td>
+        <td>Array&lt;Instructor&gt;</td>
+        <td>List of instructors teaching this meeting.</td>
+    </tr>
+
+    <tr>
+        <td>Room</td>
+        <td>Room</td>
+        <td>Room entity that this meeting takes place in.</td>
     </tr>
 </table>
