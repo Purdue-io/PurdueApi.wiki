@@ -2,6 +2,39 @@ The Purdue.io database is organized into a database of entities with different k
 
 Below you'll find a list of each entity, and what kind of data it contains.
 
+## Subject
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>SubjectId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific subject.</td>
+    </tr>
+
+    <tr>
+        <td>Name</td>
+        <td>String</td>
+        <td>Official subject name, i.e. "Mathematics".</td>
+    </tr>
+
+    <tr>
+        <td>Abbreviation</td>
+        <td>String</td>
+        <td>Subject standard abbreviation, i.e. "MA".</td>
+    </tr>
+
+    <tr>
+        <td>Courses</td>
+        <td>Array&lt;Course&gt;</td>
+        <td>A list of Course entities in this Subject.</td>
+    </tr>
+</table>
+
 ## Course
 <table>
     <tr>
