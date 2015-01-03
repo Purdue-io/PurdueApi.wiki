@@ -52,3 +52,42 @@ Below you'll find a list of each entity, and what kind of data it contains.
         <td>A list of Class entities.</td>
     </tr>
 </table>
+
+## Class
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>ClassId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific class.</td>
+    </tr>
+
+    <tr>
+        <td>Course</td>
+        <td>Course</td>
+        <td>Course entity.</td>
+    </tr>
+
+    <tr>
+        <td>Term</td>
+        <td>Term</td>
+        <td>Term entity.</td>
+    </tr>
+
+    <tr>
+        <td>Campus</td>
+        <td>Campus</td>
+        <td>Campus entity.</td>
+    </tr>
+
+    <tr>
+        <td>Sections</td>
+        <td>Array<Section></td>
+        <td>A list of Section entities.</td>
+    </tr>
+</table>
