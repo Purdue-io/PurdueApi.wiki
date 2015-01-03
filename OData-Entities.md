@@ -332,6 +332,39 @@ Below you'll find a list of each entity, and what kind of data it contains.
     </tr>
 </table>
 
+##Instructor
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>InstructorId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific instructor.</td>
+    </tr>
+
+    <tr>
+        <td>Name</td>
+        <td>String</td>
+        <td>Name of a specific instructor, i.e. "Peter W. Cook".</td>
+    </tr>
+
+    <tr>
+        <td>Email</td>
+        <td>String</td>
+        <td>Email address of the instructor.</td>
+    </tr>
+
+    <tr>
+        <td>Meetings</td>
+        <td>Array&lt;Meeting&gt;</td>
+        <td>List of Meeting entities this instructor teaches.</td>
+    </tr>
+</table>
+
 ##Campus
 <table>
     <tr>
