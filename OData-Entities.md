@@ -1,5 +1,29 @@
 The Purdue.io database is organized into a database of entities with different kinds of relationships to one other. This database is exposed via OData to allow API users to write flexible, powerful queries against course catalog data.
 
+![Basic Class Diagram](http://i.imgur.com/NyReESC.png)
+
+# Understanding the catalog hierarchy
+Courses are organized into several different entities based on specificity. Here's an example of each to help you gain a complete understanding.
+
+**Term**: A semester at Purdue, such as Spring 2015. 
+
+**Subject**: A particular subject, such as Mathematics (MA) or Computer Science (CS).
+
+**Course**: A particular course at Purdue, such as MA261 (Multivariate Calculus). Course entities are not tied to any specific Term - they define one course at it has and always will exist - so MA261 in Fall 2007 will be the same Course entity as MA261 in Spring 2014. Courses do, however, belong to a Subject.
+
+**Class**: A particular offering of a course in a specific Term with a specific set of Sections. Think "MA261 Fall 2014 with Ben Wiles (and all associated recitations, etc.)". 
+
+**Section**: A particular Section (Lab, Recitation, Lecture) of a Class offering. Sections can have several Meetings (see below).
+
+**Meeting**: A particular meeting time, date, instructor, and location for a Section. Some sections can have multiple varying meeting times and locations.
+
+For most scenarios, the catalog hierarchy looks something like this:
+
+**Subject** / **Course** / **Class** / **Section** / **Meeting**
+
+In addition to these entities, there are more to describe the campus, buildings, rooms, etc. Understanding the relationships between these entities should be easier - see below.
+
+# Entity Docs
 Below you'll find a list of each entity, and what kind of data it contains.
 
 ## Term
