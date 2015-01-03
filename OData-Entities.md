@@ -2,6 +2,51 @@ The Purdue.io database is organized into a database of entities with different k
 
 Below you'll find a list of each entity, and what kind of data it contains.
 
+## Term
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>TermId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific term.</td>
+    </tr>
+
+    <tr>
+        <td>TermCode</td>
+        <td>String</td>
+        <td>Official myPurdue term code, i.e. "201520".</td>
+    </tr>
+
+    <tr>
+        <td>Name</td>
+        <td>String</td>
+        <td>Name of the term, i.e. "Spring 2015".</td>
+    </tr>
+
+    <tr>
+        <td>StartDate</td>
+        <td>DateTimeOffset</td>
+        <td>Starting date of the term, i.e. "2015-01-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>EndDate</td>
+        <td>DateTimeOffset</td>
+        <td>Ending date of the term, i.e. "2015-05-12T00:00:00Z".</td>
+    </tr>
+
+    <tr>
+        <td>Classes</td>
+        <td>Array&lt;Class&gt;</td>
+        <td>A list of Class entities in this Term.</td>
+    </tr>
+</table>
+
 ## Subject
 <table>
     <tr>
