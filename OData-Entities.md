@@ -253,3 +253,114 @@ Below you'll find a list of each entity, and what kind of data it contains.
         <td>Room entity that this meeting takes place in.</td>
     </tr>
 </table>
+
+##Campus
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>CampusId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific campus.</td>
+    </tr>
+
+    <tr>
+        <td>Code</td>
+        <td>String</td>
+        <td>Abbreviation for a specific campus, i.e. "PWL".</td>
+    </tr>
+
+    <tr>
+        <td>Name</td>
+        <td>String</td>
+        <td>Name of the campus.</td>
+    </tr>
+
+    <tr>
+        <td>ZipCode</td>
+        <td>String</td>
+        <td>Zip code of the campus.</td>
+    </tr>
+
+    <tr>
+        <td>Buildings</td>
+        <td>Array&lt;Building&gt;</td>
+        <td>A list of Building entities that are on this campus.</td>
+    </tr>
+</table>
+
+##Building
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>BuildingId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific building.</td>
+    </tr>
+
+    <tr>
+        <td>Name</td>
+        <td>String</td>
+        <td>Official name of the building, i.e. "Class of 1950 Lecture Hall".</td>
+    </tr>
+
+    <tr>
+        <td>ShortCode</td>
+        <td>String</td>
+        <td>Abbreviation of the building, i.e. "CL50".</td>
+    </tr>
+
+    <tr>
+        <td>Campus</td>
+        <td>Campus</td>
+        <td>Campus entity that this Building belongs to.</td>
+    </tr>
+
+    <tr>
+        <td>Rooms</td>
+        <td>Array&lt;Room&gt;</td>
+        <td>A list of Room entities that are in this building.</td>
+    </tr>
+</table>
+
+##Room
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td>RoomId</td>
+        <td>Guid</td>
+        <td>A unique identifier for a specific room.</td>
+    </tr>
+
+    <tr>
+        <td>Number</td>
+        <td>String</td>
+        <td>Room number, i.e. "B150".</td>
+    </tr>
+
+    <tr>
+        <td>Building</td>
+        <td>Building</td>
+        <td>Building entity that this Room belongs to.</td>
+    </tr>
+
+    <tr>
+        <td>Meetings</td>
+        <td>Array&lt;Meeting&gt;</td>
+        <td>A list of Meeting entities that take place in this room.</td>
+    </tr>
+</table>
