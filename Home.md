@@ -1,4 +1,4 @@
-#Welcome to the Purdue.io API wiki!
+# Welcome to the Purdue.io API wiki!
 
 The Purdue.io API seeks to free Purdue's course catalog by providing an open API for developers.
 
