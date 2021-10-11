@@ -49,8 +49,3 @@ These endpoints can all be queried using the OData operations above.
 
 **All classes, sections, meetings that meet in CL50 room 224:**  
 [/odata/Classes?$expand=Sections($expand=Meetings)&$filter=(Sections/any(s: s/Meetings/any(m: m/Room/Building/ShortCode eq 'CL50'))) and (Sections/any(s: s/Meetings/any(m: m/Room/Number eq '224'))))](https://api.purdue.io/odata/Classes?$expand=Sections($expand=Meetings)&$filter=(Sections/any(s:%20s/Meetings/any(m:%20m/Room/Building/ShortCode%20eq%20%27CL50%27)))%20and%20(Sections/any(s:%20s/Meetings/any(m:%20m/Room/Number%20eq%20%27224%27))))
-
-## Sections
-
-**All Sections with more than 20 students enrolled and more than 5 seats available:**  
-[/odata/Sections?$filter=Type eq 'Lecture' and Enrolled gt 20 and RemainingSpace gt 5](https://api.purdue.io/odata/Sections?$filter=Type%20eq%20%27Lecture%27%20and%20Enrolled%20gt%2020%20and%20RemainingSpace%20gt%205)
