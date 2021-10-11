@@ -16,16 +16,16 @@ Put simply, OData allows one to write relational database-style queries in a RES
 
 There exists an OData endpoint for each [[OData Entity|OData-Entities]] exposed by Purdue.io. 
 
-* https://api.purdue.io/odata/Terms
-* https://api.purdue.io/odata/Subjects
-* https://api.purdue.io/odata/Courses
-* https://api.purdue.io/odata/Classes
-* https://api.purdue.io/odata/Sections
-* https://api.purdue.io/odata/Meetings
-* https://api.purdue.io/odata/Instructors
-* https://api.purdue.io/odata/Campuses
-* https://api.purdue.io/odata/Buildings
-* https://api.purdue.io/odata/Rooms
+* `https://api.purdue.io/odata/Terms`
+* `https://api.purdue.io/odata/Subjects`
+* `https://api.purdue.io/odata/Courses`
+* `https://api.purdue.io/odata/Classes`
+* `https://api.purdue.io/odata/Sections`
+* `https://api.purdue.io/odata/Meetings`
+* `https://api.purdue.io/odata/Instructors`
+* `https://api.purdue.io/odata/Campuses`
+* `https://api.purdue.io/odata/Buildings`
+* `https://api.purdue.io/odata/Rooms`
 
 These endpoints can all be queried using the OData operations above.
 
