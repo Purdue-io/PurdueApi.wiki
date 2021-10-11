@@ -1,52 +1,59 @@
 The Purdue.io API is completely open source - we encourage you to contribute to help build Purdue.io into something awesome! Start discussions if you're unsure of where you can help, or share ideas for what we can add!
 
-## Pull Requests
-Pull requests will be accepted / merged on the dev branch only. The dev branch will automatically deploy to http://api-dev.purdue.io , and when merged into master for release, will automatically deploy to http://api.purdue.io.
+# Building and Running
 
-## Build Status
-<table>
-	<tr>
-		<td>master</td>
-		<td><a href="https://api.purdue.io/">https://api.purdue.io/</a></td>
-		<td><a href="https://ci.appveyor.com/project/haydenmc/purdueapi-375"><img src="https://ci.appveyor.com/api/projects/status/x7kniwt04y9gw4ad?svg=true" alt="Build Status" /></a></td>
-	</tr>
-	<tr>
-		<td>dev</td>
-		<td><a href="https://api-dev.purdue.io/">https://api-dev.purdue.io/</a></td>
-		<td><a href="https://ci.appveyor.com/project/haydenmc/purdueapi"><img src="https://ci.appveyor.com/api/projects/status/xw580mgx67375c8v?svg=true" alt="Build Status" /></a></td>
-	</tr>
-</table>
+## Tools
 
-## Developers: Getting Started
-1. Install Visual Studio 2017
-2. Clone the repository by selecting "clone" in the "Local Git Repositories" section of Team Explorer and pasting the clone URL
-3. Switch to the dev branch by selecting "New Branch" from the Branches section of team explorer and selecting "origin/dev" from the drop-down menu.
-4. Select the Home button in Team Explorer and open the Purdue.io API Visual Studio Solution.
-5. Run!
+Purdue.io is written in C# on .NET 5. It will run natively on most major
+architectures and operating systems (Windows, Linux, Mac OS).
 
-## Layout
-This repository contains 4 separate projects that make up the Purdue.io API.
+Entity Framework is used to communicate with an underlying database provider. Currently,
+Purdue.io supports PostgreSQL and SQLite, but
+[additional providers](https://docs.microsoft.com/en-us/ef/core/providers/)
+could be added with minimal effort.
 
-### A Purdue.io API
-This project is the ASP.Net Web API project that hosts the actual API. This 
-includes exposing the database via OData, and exposing RESTful API methods.
+To start developing locally, install the .NET SDK.
 
-### CatalogApi
-This is a class library of methods that provide access to raw myPurdue data.
-`CatalogApi` impersonates a myPurdue user, and uses authenticated HTTPS requests
-to scrape data from myPurdue pages.
+[Install .NET SDK](https://dotnet.microsoft.com/download)
 
-### CatalogSync
-This is a console application that's responsible for scraping information from myPurdue
-via the `CatalogApi` project and storing it in the SQL database. This application is run
-regularly as an Azure Webjob to keep the database up to date with the latest myPurdue 
-catalog information.
+## CatalogSync
 
-### PurdueIoDb
-This is a class library that provides access to the SQL database via entity framework.
-`CatalogSync` and `A Purdue.io API` utilize this library for database access.
+CatalogSync is the process used to pull course data from MyPurdue and synchronize it to a
+relational database store.
 
-### Test Projects
-These contain unit tests for various parts of the API. Automated builds will fail
-if these tests don't pass. You're encouraged to write new tests for added functionality,
-or improve tests for existing features.
+In order to access detailed course section information, CatalogSync requires a valid
+MyPurdue username and password.
+
+CatalogSync also accepts options to configure which database provider and connection it uses.
+
+Additional flags are available to configure CatalogSync behavior. 
+Use the `--help` flag for more information.
+
+```sh
+cd src/CatalogSync
+
+# To sync to default SQLite file purdueio.sqlite
+dotnet run -- -u USERNAME -p PASSWORD
+
+# To sync to a specific SQLite file
+dotnet run -- -u USERNAME -p PASSWORD -d Sqlite -c "Data Source=path/to/file.sqlite"
+```
+
+CatalogSync will begin synchronizing course catalog data to `purdueio.sqlite`.
+
+To sync to another database provider, use the `-d` and `-c` options to specify a database provider
+and connection string:
+
+```sh
+# To sync to a local PostgreSQL instance:
+dotnet run -- -u USERNAME -p PASSWORD -d Npgsql -c "Host=localhost;Database=purdueio;Username=purdueio;Password=purdueio"
+```
+
+## API
+
+The API project contains the ASP web service used to provide the OData API.
+
+To start the API, update `appsettings.json` with the database provider and connection string
+used with CatalogSync, and `dotnet run`.
+
+The web service will be available by default at `http://localhost:5000`.
